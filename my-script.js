@@ -75,3 +75,14 @@ function playRound(){     //let's play a single round
     determineRound(humanChoice, computerChoice);
 }
 //---------------------------------------------------------------------------------------------------------------
+function playGame(){    //game is of 5 rounds
+    for(i=0; i<5; i++)
+        playRound();
+    if      (humanScore > computerScore)
+        console.log("CONGRATULATIONS! YOU'VE WON!");
+    else if (humanScore < computerScore)
+        console.log("SORRY! YOU'VE LOST");
+    else
+        console.log("NO WINNER!")
+}
+playGame();
