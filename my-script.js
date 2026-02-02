@@ -20,3 +20,8 @@ function getComputerChoice() {  //GETS CHOICE OF COMPUTER
         computerChoice = "scissors";
     return computerChoice;
 }
+
+function getHumanChoice() { //GETS CHOICE OF USER
+    let humanChoice = prompt("Enter your choice: ", "rock-paper-scissors");
+    return humanChoice;
+}
