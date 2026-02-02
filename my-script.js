@@ -67,3 +67,9 @@ function determineRound(humanSelection, computerSelection){
     console.log("---------------------------------------");
     round++;   
     }   //end determineRound()
+//---------------------------------------------------------------------------------------------------------------
+function playRound(){     //let's play a single round
+    let humanChoice     = getHumanChoice();
+    let computerChoice  = getComputerChoice();
+    determineRound(humanChoice, computerChoice);
+}
