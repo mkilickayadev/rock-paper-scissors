@@ -25,3 +25,45 @@ function getHumanChoice() { //GETS CHOICE OF USER
     let humanChoice = prompt("Enter your choice: ", "rock-paper-scissors");
     return humanChoice;
 }
+//---------------------------------------------------------------------------------------------------------------
+function determineRound(humanSelection, computerSelection){
+                    //make humanSelection case-insensitive
+    humanSelection = humanSelection.toLowerCase();
+                        //determine who wins the round
+    switch(humanSelection)
+        {
+        case "rock":    //user has selected "rock"
+        if(computerSelection === "rock")
+            { alert("Same choice!"); }
+        else if (computerSelection === "paper")
+            { alert("You lose! Paper beats rock!"); computerScore++; }
+        else if (computerSelection === "scissors")
+            { alert("You win! Rock beats scissors!"); humanScore++; }
+        break;
+
+        case "paper":   //user has selected "paper"
+        if(computerSelection === "rock")
+            { alert("You win! Paper beats rock!"); humanScore++; }
+        else if (computerSelection === "paper")
+            { alert("Same choice!"); }
+        else if (computerSelection === "scissors")
+            { alert("You lose! scissors beats paper!"); computerScore++; }
+        break;
+
+        case "scissors": //user has selected scissors
+        if(computerSelection === "rock")
+            { alert("You lose! Rock beats scissors!"); computerScore++; }
+        else if (computerSelection === "paper")
+            { alert("You win! Scissors beats paper!"); humanScore++; }
+        else if (computerSelection === "scissors")
+            { alert("Same choice!");  }
+        break;
+        }   //end switch(humanSelection)
+    
+    console.log("**********ROUND", round+1, "**********")
+    console.log("human:", humanSelection);
+    console.log("computer:", computerSelection);
+    console.log("human-computer:", humanScore, "-", computerScore);
+    console.log("---------------------------------------");
+    round++;   
+    }   //end determineRound()
