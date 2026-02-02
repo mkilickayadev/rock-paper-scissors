@@ -1,5 +1,6 @@
-let userScore = 0;
+let humanScore = 0;
 let computerScore = 0;
+let round = 0;
 
 function getComputerChoice() {  //GETS CHOICE OF COMPUTER
     let randomNumber;               //first get a
@@ -73,3 +74,4 @@ function playRound(){     //let's play a single round
     let computerChoice  = getComputerChoice();
     determineRound(humanChoice, computerChoice);
 }
+//---------------------------------------------------------------------------------------------------------------
