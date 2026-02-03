@@ -4,25 +4,23 @@ UNDERSTAND THE PROBLEM
         "an intransitive hand game, usually played between two people, in which each player simultaneously forms one of three 
         shapes with an outstretched hand. These shapes are "rock" (a closed fist), "paper" (a flat hand), and "scissors" 
         (a fist with the index finger and middle finger extended, forming a V)."
-    The game dictates that:
+    The game's rules dictate that:
         - Rock beats scissors
         - Paper beats rock
         - Scissors beats paper
-
 PLAN
     What kind of user interface (UI) does the program have?
         - The game is played on console environment. User inputs using the method prompt(). The game outputs using the method alert().
     Who are the players of the game?
         - User (us) plays against the computer.
     What kind of input transition does the program have?
-        - The only input transition is carried out by user (us) for typing his/her selection (rock or paper or scissors).
+        - The only input transition is carried out by user for typing his/her selection ("rock" or "paper" or "scissors").
     How long does the game last?
         - The game is played with 5 rounds.
     How is the game played?
         - It requests the user's selection and displays the current score in each round. Total is 5 rounds. At the final, program declares the winner.
     What are the necessary steps?
         - This is the algorithm of the game. Let's write a pseudocode for our program.
-
 PSEUDOCODE
     0. Store the score: userScore and computerScore
         0.1 Create these two variables in the global scope
@@ -32,21 +30,20 @@ PSEUDOCODE
         1.2 Writes a code piece for determining the random choice of computer using the method Math.random()
         1.3 Returns the computer's choice
     2. Ask the user his/her selection: getHumanChoice()
-        1.1 Asks the user to input its selection ("rock" or "paper" or "scissors") using the method prompt()
-        1.2 Returns the user's choice
+        2.1 Asks the user to input its selection ("rock" or "paper" or "scissors") using the method prompt()
+        2.2 Returns the user's choice
     3. Determine and display the result of each round: determineRound(humanSelection, computerSelection)
-        3.1 Comparea humanSelection and computerSelection
-        3.2 Determinea who wins the round
-        3.4 Displaya the result of round using the method alert() and console.log()
-        3.5 Increment the score of winner by 1
+        3.1 Compares humanSelection and computerSelection
+        3.2 Determines who wins the round
+        3.4 Displays the result of round using the method alert() and console.log()
+        3.5 Increases the score of winner by 1
     3. Play a single round: playRound()
-        3.1 Stores the choices: userChoice and getComputerChoice
-            3.1.1 Creates these two variables in the local scope within playRound()
-        3.1 Calls getComputerChoice() and assigns the returned value to computerChoice
-        3.2 Calls getHumanChoice() and assigns the returned value to humanChoice
-        3.3 Calls determineRound(humanChoice, computerChoice)
-        3.4 Display the current score by using the method alert() and console.log()
+        4.1 Stores the choices: userChoice and humanChoice
+            4.1.1 Creates these two variables in the local scope within playRound()
+        4.1 Calls getComputerChoice() and assigns the returned value to computerChoice
+        4.2 Calls getHumanChoice() and assigns the returned value to humanChoice
+        4.3 Calls determineRound(humanChoice, computerChoice)
     5. Play the entire game: playGame()
-        5.1 Call playRound() 5 times.
+        5.1 Calls playRound() 5 times.
     6. Let'us finally play the game
-        6.1 Call playGame()
+        6.1 Calls playGame()
