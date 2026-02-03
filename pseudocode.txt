@@ -47,3 +47,9 @@ PSEUDOCODE
         5.1 Calls playRound() 5 times.
     6. Let'us finally play the game
         6.1 Calls playGame()
+    6+ Move the function playRound() and score variables into the function playGame().
+        6+1. Move the function playRound() into the function playGame().
+            6+1.1 Cut the definition of the function determineRound(). Then, paste it into the function playRound().
+            6+1.2 Cut the current version of the function playRound(). Then, paste it into the function playGame().
+        6+2. Move the score variables into the function playGame().
+            6+2.1 Cut the global variables humanScore, computerScore, and round. Then, paste them into the function playGame().
