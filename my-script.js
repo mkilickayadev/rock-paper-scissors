@@ -1,53 +1,54 @@
-        //LET CREATE BUTTONS
-const buttons = document.createElement("div");
-        //let create "rock" button
-const rockButton = document.createElement("button");
-rockButton.textContent = "Rock";
-rockButton.id = "rock";
-buttons.appendChild(rockButton);
-        //let create "paper" button
-const paperButton = document.createElement("button");
-paperButton.textContent = "Paper";
-paperButton.id = "paper";
-buttons.appendChild(paperButton);
-        //let create "scissors" button
-const scissorsButton = document.createElement("button");
-scissorsButton.textContent = "Scissors";
-scissorsButton.id = "scissors";
-buttons.appendChild(scissorsButton);
-        //append buttons to document.body
-document.body.appendChild(buttons);
-        // "click event"
-buttons.addEventListener("click", playRound);
+//create buttons
+let buttonsDiv = document.createElement("div");
+let buttonId = ["rock", "paper", "scissors"];
+let buttonsArr = [];
+
+function callback(item){
+    let btn = document.createElement("button");
+    btn.textContent = item;
+    btn.id = item;
+    buttonsArr.push(btn);
+    buttonsDiv.appendChild(btn);
+    //return btn;
+}
+buttonId.map(callback);
+document.body.appendChild(buttonsDiv);
+buttonsDiv.addEventListener("click", playRound);
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
-//LET DEFINE GLOBAL VARIABLES
+//define global variables
 let userScore = 0;
 let computerScore = 0;
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////
-            //LET CREATE SCORE TABLE
-let score = document.createElement("div");
-            //title of score table
+            //Let create Score Table
+let scoreTable = document.createElement("div");
+let paraArr = [];
+            //title of scoreTable table
 let paraTitle = document.createElement("p");
 paraTitle.textContent = "SCORE TABLE";
-score.appendChild(paraTitle);
-document.body.appendChild(score);
+paraArr.push(paraTitle);            
             //user's selection
 let paraUserSelection = document.createElement("p");
-score.appendChild(paraUserSelection);
+paraArr.push(paraUserSelection);
             //computer's selection
 let paraComputerSelection = document.createElement("p");
-score.appendChild(paraComputerSelection);
-            //score's display
-let scoreOfRound = document.createElement("p");
-score.appendChild(scoreOfRound);
+paraArr.push(paraComputerSelection);
+            //scoreTable's display
+let paraRoundScore = document.createElement("p");
+paraArr.push(paraRoundScore);
             //game's result
 let resultPara = document.createElement("p");
 resultPara.classList.add("resultPara");
-score.appendChild(resultPara);
+paraArr.push(resultPara);
+
+paraArr.forEach(item=>{
+    scoreTable.appendChild(item);
+});
+document.body.appendChild(scoreTable);
             //let begin the score table
 display("paper", "paper");
 //-----------------------------------------------------------------------------------------------------------
-function playRound(e){  //when user has clicked one of the buttons
+function playRound(e){  //when user has clicked one of the buttonsArr
+    if(e.target.tagName !== "BUTTON")
+        return;
      if( userScore === 5 || computerScore === 5 )
         reset();   
             //let us determine the userChoice
@@ -72,63 +73,28 @@ function playRound(e){  //when user has clicked one of the buttons
 }
 //-----------------------------------------------------------------------------------------------------------
 function getComputerChoice(){
-    let computerChoice;
-    let is_ok = true;
-    let digit;
-    while(is_ok){
-        let number = Math.random();
-        digit = (number * 10);
-        digit = Math.floor(digit);
-        if( digit !== 0 )
-            is_ok = false;
-    }
-    
-    if      ( digit === 1 || digit === 4 || digit === 7 )    //digit: 1-4-7   --> "ROCK"
-        computerChoice = "rock";
-    else if ( digit === 2 || digit === 5 || digit === 8 )    //digit: 2-5-8   --> "PAPER"
-        computerChoice = "paper";
-    else                                                     //digit: 3-6-9 --> "SCISSORS"
-        computerChoice = "scissors";
-    return computerChoice;
+    const choices = ["rock", "paper", "scissors"];
+    let randomDigit = Math.floor((Math.random() * 3));
+    return choices[randomDigit];
 }
 //-----------------------------------------------------------------------------------------------------------
 function determineRound(userChoice, computerChoice){ //result of a single round
                         //determine who wins the round
-    switch(userChoice)
-        {
-        case "rock":    //who has winned the round?
-            if(computerChoice === "rock")
-                return "none";
-            else if (computerChoice === "paper")
-                return "computer";
-            else if (computerChoice === "scissors")
-                return "user";
-            break;
-
-        case "paper":   //user has selected "paper"
-            if(computerChoice === "rock")
-                return "user";
-            else if (computerChoice === "paper")
-                return "none";
-            else if (computerChoice === "scissors")
-                return "computer";
-            break;
-
-        case "scissors": //user has selected scissors
-            if(computerChoice === "rock")
-                return "computer";
-            else if (computerChoice === "paper")
-                return "user";
-            else if (computerChoice === "scissors")
-                return "none";
-            break;
-        }   //end switch(userChoice)
+    if(userChoice === computerChoice)
+        return;
+            //win conditions for user
+    const winConditions = {
+        rock:       "scissors",
+        paper:      "rock",
+        scissors:   "paper"
+    };
+    return winConditions[userChoice] === computerChoice ? "user" : "computer";
 } //end determineRound()
 //-----------------------------------------------------------------------------------------------------------
 function display(user, computer){   //display score
     paraUserSelection.textContent = `User choice: ${user}`;
     paraComputerSelection.textContent = `Computer choice: ${computer}`;
-    scoreOfRound.textContent = `Score: ${userScore}-${computerScore}`;
+    paraRoundScore.textContent = `Score: ${userScore}-${computerScore}`;
 }
 //-----------------------------------------------------------------------------------------------------------
 function celebrate(){   //celebrate or say sorry according to result
