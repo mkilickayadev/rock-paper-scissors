@@ -1,4 +1,5 @@
 # Rock Paper Scissors Game (Revisited)
+**🔗 [Live Preview](https://mkilickayadev.github.io/rock-paper-scissors/)**
     This project is a modern, UI-based implementation of the classic Rock Paper Scissors game, developed as part of The Odin Project curriculum. While the initial iteration was console-based, this version focuses on dynamic DOM management, event delegation, and clean code principles.
 
         "An intransitive hand game, usually played between two people, in which each player simultaneously forms one of three shapes with an outstretched hand." 
@@ -27,6 +28,7 @@ Event Delegation & Performance
     The project serves as a practical application of Git Branching. Developing features on separate branches before merging into the main line helped solidify a professional version control workflow.
 
 ## How to Run
+**🔗 [Live Preview](https://mkilickayadev.github.io/rock-paper-scissors/)**
 1. Clone this repository to your local machine.
 
 2. Open the index.html file in any modern web browser.
